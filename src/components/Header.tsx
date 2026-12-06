@@ -1,5 +1,6 @@
 // @ts-ignore
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useNavigate } from "react-router-dom";
 
 const STYLES = `
 @import url("https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700&family=Roboto:wght@400;500&display=swap");
@@ -146,6 +147,8 @@ a.th-info-item:hover {
 .th-nav {
   background: var(--th-red);
   height: 50px;
+  position: relative;
+  z-index: 20;
 }
 
 .th-nav-inner {
@@ -199,6 +202,104 @@ a.th-info-item:hover {
   color: #fff;
   cursor: pointer;
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.th-nav-actions button.th-nav-close-btn {
+  color: #ffd84d;
+}
+
+.th-search-bar {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  background: #f0f0f0;
+  min-height: 63px;
+  display: flex;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #e0e0e0;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+.th-search-form {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  height: 42px;
+  background: #fff;
+  border: 1px solid #e2e2e2;
+}
+
+.th-search-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  padding: 0 16px;
+  font-size: 15px;
+  font-family: inherit;
+  color: #222;
+  background: transparent;
+}
+
+.th-search-input::placeholder {
+  color: #777;
+}
+
+.th-search-select-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-left: 1px solid #dcdcdc;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+.th-search-select {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  outline: none;
+  background: transparent;
+  height: 100%;
+  padding: 0 36px 0 16px;
+  font-size: 14.5px;
+  font-family: inherit;
+  color: #555;
+  cursor: pointer;
+}
+
+.th-search-select-icon {
+  position: absolute;
+  right: 12px;
+  pointer-events: none;
+  color: #666;
+  display: inline-flex;
+}
+
+.th-search-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 22px;
+  border: 0;
+  background: #004a8c;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.th-search-submit:hover {
+  background: #003a70;
 }
 
 .th-events {
@@ -312,6 +413,21 @@ a.th-info-item:hover {
   .th-events-list a {
     font-size: 14px;
   }
+
+  .th-search-input {
+    padding: 0 10px;
+    font-size: 14px;
+  }
+
+  .th-search-select {
+    padding: 0 28px 0 10px;
+    font-size: 13px;
+  }
+
+  .th-search-submit {
+    padding: 0 12px;
+    font-size: 14px;
+  }
 }
 `;
 
@@ -367,10 +483,24 @@ const HomeIcon = () => (
     </svg>
 );
 
-const SearchIcon = () => (
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+const SearchIcon = ({ size = 28 }: { size?: number }) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
         <circle cx="11" cy="11" r="8" />
         <path d="m21 21-4.3-4.3" />
+    </svg>
+);
+
+// Icon dấu X màu vàng để đóng thanh tìm kiếm
+const CloseIcon = () => (
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+        <path d="M18 6 6 18M6 6l12 12" />
+    </svg>
+);
+
+// Icon mũi tên xuống cho dropdown chọn phạm vi tìm kiếm
+const ChevronDownIcon = () => (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="m6 9 6 6 6-6" />
     </svg>
 );
 
@@ -431,11 +561,39 @@ const ZaloIcon = () => <span className="th-zalo-text">Zalo</span>;
 
 const Header = () => {
     const [now, setNow] = useState<Date>(new Date());
+    const [isSearchOpen, setIsSearchOpen] = useState<boolean>(false);
+    const [keyword, setKeyword] = useState<string>("");
+    const [searchBy, setSearchBy] = useState<string>("title");
+    const searchInputRef = useRef<HTMLInputElement>(null);
+    const navigate = useNavigate();
 
     useEffect(() => {
         const timer = window.setInterval(() => setNow(new Date()), 1000);
         return () => window.clearInterval(timer);
     }, []);
+
+    useEffect(() => {
+        if (isSearchOpen) {
+            searchInputRef.current?.focus();
+        }
+    }, [isSearchOpen]);
+
+    // Bật/tắt thanh tìm kiếm trên thanh menu
+    const handleToggleSearch = () => {
+        setIsSearchOpen((prev) => !prev);
+    };
+
+    // Xử lý submit thanh tìm kiếm và điều hướng sang trang /search
+    const handleSearchSubmit = (e: FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        const trimmed = keyword.trim();
+        if (!trimmed) {
+            searchInputRef.current?.focus();
+            return;
+        }
+        navigate(`/search?q=${encodeURIComponent(trimmed)}&by=${encodeURIComponent(searchBy)}`);
+        setIsSearchOpen(false);
+    };
 
     return (
         <header className="th">
@@ -504,14 +662,64 @@ const Header = () => {
                         ))}
                     </ul>
                     <div className="th-nav-actions">
-                        <button type="button" aria-label="Tìm kiếm">
-                            <SearchIcon />
+                        <button
+                            type="button"
+                            className={isSearchOpen ? "th-nav-close-btn" : undefined}
+                            aria-label={isSearchOpen ? "Đóng tìm kiếm" : "Tìm kiếm"}
+                            aria-expanded={isSearchOpen}
+                            onClick={handleToggleSearch}
+                        >
+                            {isSearchOpen ? <CloseIcon /> : <SearchIcon />}
                         </button>
                         <button type="button" aria-label="Menu">
                             <MenuIcon />
                         </button>
                     </div>
                 </div>
+
+                {isSearchOpen && (
+                    <div
+                        className="th-search-bar"
+                        onKeyDown={(e) => {
+                            if (e.key === "Escape") {
+                                setIsSearchOpen(false);
+                            }
+                        }}
+                    >
+                        <div className="th-container">
+                            <form className="th-search-form" onSubmit={handleSearchSubmit}>
+                                <input
+                                    ref={searchInputRef}
+                                    type="text"
+                                    className="th-search-input"
+                                    placeholder="Nhập từ khóa cần tìm"
+                                    value={keyword}
+                                    onChange={(e) => setKeyword(e.target.value)}
+                                />
+                                <div className="th-search-select-wrap">
+                                    <select
+                                        className="th-search-select"
+                                        aria-label="Phạm vi tìm kiếm"
+                                        value={searchBy}
+                                        onChange={(e) => setSearchBy(e.target.value)}
+                                    >
+                                        <option value="title">Theo tiêu đề</option>
+                                        <option value="content">Theo nội dung</option>
+                                        <option value="author">Theo tác giả</option>
+                                        <option value="all">Tất cả</option>
+                                    </select>
+                                    <span className="th-search-select-icon">
+                                        <ChevronDownIcon />
+                                    </span>
+                                </div>
+                                <button type="submit" className="th-search-submit">
+                                    <SearchIcon size={18} />
+                                    <span>Tìm kiếm</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                )}
             </nav>
 
             <div className="th-events">
