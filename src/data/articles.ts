@@ -9,6 +9,8 @@ export interface Article {
   publishedAt: string; // ISO string
   views: number;
   image: string;
+  homeSlot?: "hero-left" | "hero-main" | "party-build";
+  hasPhotoIcon?: boolean;
 }
 
 // Tạo ảnh thumbnail SVG dạng data URI cho bài báo mẫu
@@ -28,6 +30,39 @@ function makeThumb(label: string, bg1: string, bg2: string): string {
   </svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
+
+// Tạo ảnh banner SVG ngang dạng data URI cho trang chủ
+function makeBanner(title: string, subtitle: string, bg1: string, bg2: string): string {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="150" viewBox="0 0 1200 150">
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="${bg1}"/>
+        <stop offset="100%" stop-color="${bg2}"/>
+      </linearGradient>
+    </defs>
+    <rect width="1200" height="150" fill="url(#bg)"/>
+    <circle cx="1100" cy="40" r="110" fill="rgba(255,255,255,0.08)"/>
+    <rect x="44" y="34" width="6" height="82" rx="3" fill="#ffd84d"/>
+    <text x="68" y="72" fill="#ffffff" font-family="Arial, sans-serif" font-size="28" font-weight="700">${title}</text>
+    <text x="68" y="108" fill="#fde68a" font-family="Arial, sans-serif" font-size="16" font-weight="500">${subtitle}</text>
+  </svg>`;
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+}
+
+export const HOME_BANNERS: string[] = [
+  makeBanner(
+    "KỶ NGUYÊN VƯƠN MÌNH CỦA DÂN TỘC VIỆT NAM",
+    "Đổi mới sáng tạo • Chuyển đổi số quốc gia • Phát triển bền vững",
+    "#9b1c24",
+    "#d9232d"
+  ),
+  makeBanner(
+    "THỰC HIỆN NGHỊ QUYẾT 57-NQ/TW VỀ ĐỘT PHÁ KHOA HỌC CÔNG NGHỆ",
+    "Thúc đẩy kinh tế số, hạ tầng dữ liệu và nguồn nhân lực chất lượng cao",
+    "#0b3c75",
+    "#1d4ed8"
+  ),
+];
 
 // Tạo chuỗi thời gian ISO lùi lại số ngày so với hiện tại
 function daysAgoISO(days: number, hour = 10, minute = 15): string {
@@ -191,6 +226,113 @@ export const ARTICLES: Article[] = [
     publishedAt: daysAgoISO(420, 9, 0),
     views: 7200,
     image: makeThumb("PHÁP LUẬT", "#374151", "#6b7280"),
+  },
+  {
+    id: "12",
+    title: "Chủ tịch Quốc hội Trần Thanh Mẫn hội đàm với Chủ tịch Quốc hội Kazakhstan",
+    slug: "chu-tich-quoc-hoi-tran-thanh-man-hoi-dam-voi-chu-tich-quoc-hoi-kazakhstan",
+    summary:
+      "Tại cuộc hội đàm, hai nhà lãnh đạo thống nhất tiếp tục tăng cường hợp tác nghị viện, thúc đẩy thương mại song phương, kết nối giao thông vận tải và giao lưu nhân dân giữa Việt Nam và Kazakhstan.",
+    content:
+      "Nhận lời mời của lãnh đạo Quốc hội Cộng hòa Kazakhstan, Chủ tịch Quốc hội Trần Thanh Mẫn đã có cuộc hội đàm chính thức nhằm trao đổi sâu rộng về hợp tác kinh tế, thương mại, năng lượng, văn hóa và phối hợp chặt chẽ tại các diễn đàn liên nghị viện đa phương.",
+    author: "Nguyễn Minh Tuấn",
+    category: "Chính trị",
+    publishedAt: daysAgoISO(0, 8, 30),
+    views: 31200,
+    image: makeThumb("HỘI ĐÀM VIỆT NAM - KAZAKHSTAN", "#7f1d1d", "#b91c1c"),
+    homeSlot: "hero-main",
+    hasPhotoIcon: true,
+  },
+  {
+    id: "13",
+    title: "Quy định mới về đăng ký nghĩa vụ quân sự",
+    slug: "quy-dinh-moi-ve-dang-ky-nghia-vu-quan-su",
+    summary:
+      "Hướng dẫn cụ thể trình tự, thủ tục đăng ký nghĩa vụ quân sự lần đầu, đăng ký bổ sung và chuyển nghĩa vụ quân sự trực tuyến cho công dân đủ tuổi.",
+    content:
+      "Các địa phương triển khai đồng bộ việc cập nhật dữ liệu công dân trong độ tuổi nhập ngũ gắn với Cơ sở dữ liệu quốc gia về dân cư, tạo thuận lợi tối đa cho công dân khi thực hiện đăng ký nghĩa vụ quân sự.",
+    author: "Trần Thu Hà",
+    category: "Hồ sơ - Quân sự",
+    publishedAt: daysAgoISO(0, 7, 15),
+    views: 21400,
+    image: makeThumb("HỒ SƠ - QUÂN SỰ", "#1e3a8a", "#2563eb"),
+    homeSlot: "hero-left",
+  },
+  {
+    id: "14",
+    title: "Thủ tướng yêu cầu ngăn chặn nuôi, kinh doanh, phát tán ốc sên châu Phi",
+    slug: "thu-tuong-yeu-cau-ngan-chan-nuoi-kinh-doanh-phat-tan-oc-sen-chau-phi",
+    summary:
+      "Công điện nhấn mạnh tăng cường kiểm tra, xử lý nghiêm các trường hợp buôn bán, nhân nuôi sinh vật ngoại lai xâm hại gây ảnh hưởng tới sản xuất nông nghiệp và môi trường.",
+    content:
+      "Bộ Nông nghiệp và Phát triển nông thôn phối hợp với chính quyền địa phương tuyên truyền nâng cao nhận thức cộng đồng, kịp thời phát hiện và tiêu hủy theo đúng quy định đối với loài ngoại lai xâm hại.",
+    author: "Lê Hoàng Nam",
+    category: "Xã hội",
+    publishedAt: daysAgoISO(0, 6, 40),
+    views: 18750,
+    image: makeThumb("XÃ HỘI - MÔI TRƯỜNG", "#14532d", "#15803d"),
+    homeSlot: "hero-left",
+  },
+  {
+    id: "15",
+    title: "Sắc màu cuộc sống: Trao lời thề nguyện giữa kỳ quan đá 5.000 năm tuổi",
+    slug: "sac-mau-cuoc-song-trao-loi-the-nguyen-giua-ky-quan-da-5000-nam-tuoi",
+    summary:
+      "Không gian văn hóa độc đáo tại quần thể đá cổ thu hút nhiều cặp đôi và du khách quốc tế tìm hiểu giá trị lịch sử lâu đời.",
+    content:
+      "Những khối đá tự nhiên tồn tại hàng nghìn năm trở thành điểm nhấn văn hóa - du lịch đặc sắc, kết hợp hài hòa giữa bảo tồn di sản thiên nhiên và phát triển du lịch trải nghiệm.",
+    author: "Phạm Anh Thư",
+    category: "Văn hoá",
+    publishedAt: daysAgoISO(1, 18, 20),
+    views: 14300,
+    image: makeThumb("SẮC MÀU CUỘC SỐNG", "#7c2d12", "#d97706"),
+    homeSlot: "hero-left",
+  },
+  {
+    id: "16",
+    title: "Bộ Công Thương đặt mục tiêu điện gió ngoài khơi đạt 6-10 GW vào năm 2030",
+    slug: "bo-cong-thuong-dat-muc-tieu-dien-gio-ngoai-khoi-dat-6-10-gw",
+    summary:
+      "Định hướng phát triển điện gió ngoài khơi gắn với bảo đảm an ninh năng lượng quốc gia và thu hút đầu tư công nghệ sạch.",
+    content:
+      "Bộ Công Thương đang hoàn thiện cơ chế thí điểm, khảo sát tiềm năng gió tại các vùng biển trọng điểm nhằm tạo bước chuyển mạnh mẽ cho cơ cấu nguồn điện quốc gia giai đoạn tới.",
+    author: "Nguyễn Minh Tuấn",
+    category: "Kinh tế",
+    publishedAt: daysAgoISO(1, 16, 10),
+    views: 15900,
+    image: makeThumb("NĂNG LƯỢNG - KINH TẾ", "#0369a1", "#0284c7"),
+    homeSlot: "hero-left",
+  },
+  {
+    id: "17",
+    title: "Ban Tuyên giáo Trung ương kiện toàn đội ngũ cán bộ cấp vụ",
+    slug: "ban-tuyen-giao-trung-uong-kien-toan-doi-ngu-can-bo-cap-vu",
+    summary:
+      "Hội nghị trao quyết định bổ nhiệm, điều động cán bộ cấp vụ nhằm đáp ứng yêu cầu nhiệm vụ công tác tuyên giáo trong tình hình mới.",
+    content:
+      "Lãnh đạo Ban Tuyên giáo Trung ương chúc mừng các cán bộ được tín nhiệm giao trọng trách mới, đồng thời đề nghị tiếp tục phát huy tinh thần trách nhiệm, đổi mới phương pháp làm việc.",
+    author: "Trần Thu Hà",
+    category: "Xây dựng Đảng",
+    publishedAt: daysAgoISO(0, 10, 5),
+    views: 14200,
+    image: makeThumb("HỘI NGHỊ XÂY DỰNG ĐẢNG", "#991b1b", "#dc2626"),
+    homeSlot: "party-build",
+    hasPhotoIcon: true,
+  },
+  {
+    id: "18",
+    title: "Hội nghị công bố quyết định về công tác cán bộ Mặt trận Tổ quốc",
+    slug: "hoi-nghi-cong-bo-quyet-dinh-ve-cong-tac-can-bo-mat-tran-to-quoc",
+    summary:
+      "Ban Thường trực Ủy ban Trung ương Mặt trận Tổ quốc Việt Nam tổ chức hội nghị công bố và trao quyết định về công tác tổ chức cán bộ.",
+    content:
+      "Các đại biểu đánh giá cao việc kiện toàn bộ máy, tăng cường hiệu lực, hiệu quả hoạt động của hệ thống Mặt trận các cấp trong công tác vận động quần chúng và giám sát phản biện xã hội.",
+    author: "Đỗ Quốc Việt",
+    category: "Xây dựng Đảng",
+    publishedAt: daysAgoISO(1, 11, 30),
+    views: 12100,
+    image: makeThumb("CÔNG TÁC CÁN BỘ", "#b91c1c", "#ef4444"),
+    homeSlot: "party-build",
   },
 ];
 

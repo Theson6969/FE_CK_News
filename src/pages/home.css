@@ -1,0 +1,221 @@
+.home-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #ffffff;
+  color: #222222;
+}
+
+.home-main {
+  flex: 1;
+  width: 100%;
+  background-color: #ffffff;
+  padding: 20px 0 32px;
+  font-family: "Roboto", Arial, sans-serif;
+  text-align: left;
+}
+
+.home-container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+/* Top 3-column hero section matching screenshot */
+.home-hero-grid {
+  display: grid;
+  grid-template-columns: 24% minmax(0, 1fr) 27%;
+  gap: 24px;
+  align-items: start;
+}
+
+/* Left column: title-only headlines */
+.home-left-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.home-left-card.news-card--title-only {
+  padding: 13px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.home-left-card.news-card--title-only:first-child {
+  padding-top: 0;
+}
+
+.home-left-card.news-card--title-only:last-child {
+  border-bottom: 0;
+}
+
+.home-left-card.news-card--title-only .news-card-title {
+  padding-left: 0;
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.42;
+  color: #1f2937;
+}
+
+.home-left-card.news-card--title-only .news-card-title::before {
+  display: none;
+}
+
+/* Center column: main highlight + 2 sub cards */
+.home-center-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.home-main-card.news-card--highlight {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.home-main-card.news-card--highlight:hover {
+  box-shadow: none;
+}
+
+.home-main-card.news-card--highlight .news-card-media {
+  aspect-ratio: 16 / 10;
+  border-radius: 0;
+}
+
+.home-main-card.news-card--highlight .news-card-body {
+  padding: 14px 0 0;
+}
+
+.home-main-card.news-card--highlight .news-card-title {
+  font-size: 25px;
+  line-height: 1.32;
+  font-weight: 700;
+  color: #111827;
+}
+
+.home-main-card.news-card--highlight .news-card-desc {
+  margin-top: 10px;
+  font-size: 15px;
+  color: #4b5563;
+}
+
+.home-center-subgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #e5e7eb;
+}
+
+/* Right column: XÂY DỰNG ĐẢNG */
+.home-right-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.home-section-header {
+  display: flex;
+  align-items: center;
+  border-bottom: 2px solid #d9232d;
+  margin-bottom: 14px;
+}
+
+.home-section-ribbon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #d9232d;
+  color: #ffffff;
+  font-family: "Roboto Condensed", "Roboto", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 7px 20px 7px 12px;
+  line-height: 1.2;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 100%, 0 100%);
+}
+
+.home-right-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.home-right-card.news-card--title-image .news-card-media {
+  border-radius: 0;
+  aspect-ratio: 16 / 10;
+}
+
+.home-right-card.news-card--title-image .news-card-title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* Banner wrapper */
+.home-banner-section {
+  margin-top: 28px;
+}
+
+/* Bottom category grid sections */
+.home-categories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.home-category-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.home-category-sublist {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 1024px) {
+  .home-hero-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .home-left-list {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 20px;
+  }
+
+  .home-categories-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .home-container {
+    padding: 0 16px;
+  }
+
+  .home-hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-left-list {
+    grid-template-columns: 1fr;
+  }
+
+  .home-center-subgrid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-main-card.news-card--highlight .news-card-title {
+    font-size: 20px;
+  }
+}

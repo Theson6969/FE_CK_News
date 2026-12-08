@@ -510,25 +510,10 @@ const MenuIcon = () => (
     </svg>
 );
 
-const PhoneIcon = () => (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z" />
-        <path d="M14.5 2.5a7 7 0 0 1 7 7M14.5 6.5a3 3 0 0 1 3 3" />
-    </svg>
-);
-
 const MailIcon = () => (
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <rect x="2" y="4" width="20" height="16" rx="2" />
         <path d="m2 7 10 6 10-6" />
-    </svg>
-);
-
-const UserIcon = () => (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="12" r="10" />
-        <circle cx="12" cy="10" r="3.2" />
-        <path d="M5.8 18.6a7 7 0 0 1 12.4 0" />
     </svg>
 );
 
@@ -538,26 +523,6 @@ const TrendIcon = () => (
         <path d="M16 7h6v6" />
     </svg>
 );
-
-const FacebookIcon = () => (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff">
-        <path d="M14 8.5V7c0-.7.2-1.1 1.2-1.1H17V3h-2.6C11.6 3 10.5 4.7 10.5 6.9v1.6H8v3h2.5V21H14v-9.5h2.6l.4-3H14Z" />
-    </svg>
-);
-
-const YoutubeIcon = () => (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff">
-        <path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z" />
-    </svg>
-);
-
-const TiktokIcon = () => (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff">
-        <path d="M16.6 3c.3 2.3 1.6 3.7 3.9 3.9v3.1c-1.4.1-2.6-.3-3.9-1.1v5.6c0 7.1-7.7 9.3-10.8 4.2-2-3.4-.8-8.7 5.1-8.9v3.3c-.4.1-.9.2-1.3.4-1.3.4-2 1.2-1.8 2.6.4 2.7 5.3 3.5 4.9-1.8V3h3.9Z" />
-    </svg>
-);
-
-const ZaloIcon = () => <span className="th-zalo-text">Zalo</span>;
 
 const Header = () => {
     const [now, setNow] = useState<Date>(new Date());
@@ -609,32 +574,10 @@ const Header = () => {
                     <div className="th-top-right">
                         <div className="th-info">
                             <span className="th-info-item">{formatDateTime(now)}</span>
-                            <a href="tel:0914914999" className="th-info-item">
-                                <PhoneIcon />
-                                0914.914.999
-                            </a>
                             <a href="mailto:thuky@baotintuc.vn" className="th-info-item">
                                 <MailIcon />
                                 thuky@baotintuc.vn
                             </a>
-                            <a href="/dang-nhap" className="th-info-item">
-                                <UserIcon />
-                                Đăng nhập
-                            </a>
-                            <div className="th-social">
-                                <a href="https://facebook.com" className="th-social-btn th-fb" aria-label="Facebook">
-                                    <FacebookIcon />
-                                </a>
-                                <a href="https://youtube.com" className="th-social-btn th-yt" aria-label="Youtube">
-                                    <YoutubeIcon />
-                                </a>
-                                <a href="https://tiktok.com" className="th-social-btn th-tt" aria-label="Tiktok">
-                                    <TiktokIcon />
-                                </a>
-                                <a href="https://zalo.me" className="th-social-btn th-zl" aria-label="Zalo">
-                                    <ZaloIcon />
-                                </a>
-                            </div>
                         </div>
 
                         <div className="th-brands">
