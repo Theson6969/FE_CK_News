@@ -2,6 +2,7 @@ export interface Article {
   id: string;
   title: string;
   slug: string;
+  link?: string;
   summary: string;
   content: string;
   author: string;
@@ -343,4 +344,9 @@ export function formatArticleDate(isoDate: string): string {
   return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(
     d.getHours()
   )}:${pad(d.getMinutes())}`;
+}
+
+// Trả về đường dẫn bài viết (ưu tiên link gốc RSS nếu có)
+export function getArticleHref(article: Article): string {
+  return article.link || `/bai-viet/${article.slug}`;
 }

@@ -510,13 +510,6 @@ const MenuIcon = () => (
     </svg>
 );
 
-const MailIcon = () => (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="2" y="4" width="20" height="16" rx="2" />
-        <path d="m2 7 10 6 10-6" />
-    </svg>
-);
-
 const TrendIcon = () => (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="m22 7-8.5 8.5-5-5L2 17" />
@@ -573,20 +566,7 @@ const Header = () => {
 
                     <div className="th-top-right">
                         <div className="th-info">
-                            <span className="th-info-item">{formatDateTime(now)}</span>
-                            <a href="mailto:thuky@baotintuc.vn" className="th-info-item">
-                                <MailIcon />
-                                thuky@baotintuc.vn
-                            </a>
-                        </div>
-
-                        <div className="th-brands">
-                            <a href="/tuan-tin-tuc">
-                                <img src="/images/logo-tuan-tin-tuc.png" alt="Tuần tin tức" />
-                            </a>
-                            <a href="/dan-toc-va-mien-nui">
-                                <img src="/images/logo-dan-toc-mien-nui.png" alt="Dân tộc và Miền núi" />
-                            </a>
+                            <span className="th-info-item">{formatDateTime(now)}</span>   
                         </div>
                     </div>
                 </div>

@@ -1,8 +1,9 @@
-import React, { useMemo, useState, type FormEvent } from "react";
+import React, { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import Header from "../components/Header";
 import { Footer } from "../components/Footer";
-import { ARTICLES, formatArticleDate, type Article } from "../data/articles";
+import { ARTICLES, formatArticleDate, getArticleHref, type Article } from "../data/articles";
+import { fetchSearchPoolArticles } from "../services/rssService";
 import "./search.css";
 
 type SearchBy = "all" | "title" | "content" | "author";
@@ -138,6 +139,31 @@ const ChevronDownIcon = () => (
   </svg>
 );
 
+// Hiển thị thẻ liên kết ngoài (RSS) hoặc liên kết nội bộ trong Router
+const ArticleLink = ({
+  article,
+  className,
+  children,
+}: {
+  article: Article;
+  className?: string;
+  children: ReactNode;
+}) => {
+  const href = getArticleHref(article);
+  if (/^https?:\/\//i.test(href)) {
+    return (
+      <a href={href} className={className} target="_blank" rel="noopener noreferrer">
+        {children}
+      </a>
+    );
+  }
+  return (
+    <Link to={href} className={className}>
+      {children}
+    </Link>
+  );
+};
+
 // Component trang tìm kiếm và hiển thị danh sách bài báo kết quả
 export const Search: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -149,12 +175,37 @@ export const Search: React.FC = () => {
 
   const [prevUrlQuery, setPrevUrlQuery] = useState<string>(urlQuery);
   const [inputKeyword, setInputKeyword] = useState<string>(urlQuery);
+  const [articlesPool, setArticlesPool] = useState<Article[]>(ARTICLES);
+  const [isLoadingRss, setIsLoadingRss] = useState<boolean>(true);
   const [now] = useState<Date>(() => new Date());
 
   if (urlQuery !== prevUrlQuery) {
     setPrevUrlQuery(urlQuery);
     setInputKeyword(urlQuery);
   }
+
+  useEffect(() => {
+    let cancelled = false;
+
+    // Tải danh sách bài báo từ các kênh RSS để phục vụ tìm kiếm
+    async function loadSearchPool() {
+      try {
+        const items = await fetchSearchPoolArticles();
+        if (!cancelled) {
+          setArticlesPool(items);
+        }
+      } finally {
+        if (!cancelled) {
+          setIsLoadingRss(false);
+        }
+      }
+    }
+
+    loadSearchPool();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // Cập nhật các tham số tìm kiếm và bộ lọc lên URL
   const updateParams = (updates: { q?: string; by?: SearchBy; time?: TimeFilter; sort?: SortBy }) => {
@@ -182,7 +233,7 @@ export const Search: React.FC = () => {
     const trimmed = urlQuery.trim();
     if (!trimmed) return [];
 
-    const matched = ARTICLES.filter(
+    const matched = articlesPool.filter(
       (article) =>
         matchesSearchScope(article, trimmed, searchBy) &&
         matchesTimeFilter(article.publishedAt, timeFilter, now)
@@ -198,11 +249,11 @@ export const Search: React.FC = () => {
       if (scoreDiff !== 0) return scoreDiff;
       return new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime();
     });
-  }, [urlQuery, searchBy, timeFilter, sortBy, now]);
+  }, [articlesPool, urlQuery, searchBy, timeFilter, sortBy, now]);
 
   const mostReadArticles = useMemo(
-    () => [...ARTICLES].sort((a, b) => b.views - a.views).slice(0, 5),
-    []
+    () => [...articlesPool].sort((a, b) => b.views - a.views).slice(0, 5),
+    [articlesPool]
   );
 
   return (
@@ -293,7 +344,13 @@ export const Search: React.FC = () => {
             </div>
 
             <div className="search-result-summary">
-              Tìm thấy <span className="search-result-number">{results.length}</span> kết quả
+              {isLoadingRss ? (
+                <span>Đang tải dữ liệu RSS mới nhất...</span>
+              ) : (
+                <>
+                  Tìm thấy <span className="search-result-number">{results.length}</span> kết quả
+                </>
+              )}
             </div>
           </section>
 
@@ -302,18 +359,18 @@ export const Search: React.FC = () => {
               <div className="search-results-list">
                 {results.map((article) => (
                   <article key={article.id} className="search-article-item">
-                    <Link to={`/bai-viet/${article.slug}`} className="search-article-thumb-link">
+                    <ArticleLink article={article} className="search-article-thumb-link">
                       <img
                         src={article.image}
                         alt={article.title}
                         className="search-article-thumb"
                         loading="lazy"
                       />
-                    </Link>
+                    </ArticleLink>
 
                     <div className="search-article-body">
                       <h2 className="search-article-title">
-                        <Link to={`/bai-viet/${article.slug}`}>{article.title}</Link>
+                        <ArticleLink article={article}>{article.title}</ArticleLink>
                       </h2>
 
                       <div className="search-article-meta">
@@ -339,9 +396,9 @@ export const Search: React.FC = () => {
                   {mostReadArticles.map((item, idx) => (
                     <li key={item.id} className="search-most-read-item">
                       <span className="search-most-read-rank">{idx + 1}</span>
-                      <Link to={`/bai-viet/${item.slug}`} className="search-most-read-link">
+                      <ArticleLink article={item} className="search-most-read-link">
                         {item.title}
-                      </Link>
+                      </ArticleLink>
                     </li>
                   ))}
                 </ul>
