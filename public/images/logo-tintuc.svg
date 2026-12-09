@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 98" width="380" height="98">
+  <rect x="0" y="14" width="66" height="66" rx="8" fill="#d9232d"/>
+  <path d="M16 30h34v7H37v30h-8V37H16v-7z" fill="#ffffff"/>
+  <text x="80" y="54" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-weight="800" font-size="36" fill="#d9232d" letter-spacing="-0.5">TIN TỨC</text>
+  <text x="82" y="76" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-weight="600" font-size="13" fill="#555555" letter-spacing="1.2">THÔNG TẤN XÃ VIỆT NAM</text>
+</svg>

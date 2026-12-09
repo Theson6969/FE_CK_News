@@ -1,14 +1,11 @@
-// @ts-ignore
 import { useEffect, useState } from "react";
 
 const STYLES = `
-@import url("https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700&family=Roboto:wght@400;500&display=swap");
-
 .th {
   --th-red: #d9232d;
   --th-text: #222;
   --th-bg-events: #f3f3f3;
-  font-family: "Roboto", Arial, sans-serif;
+  font-family: "Be Vietnam Pro", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   width: 100%;
   background: #fff;
 }
@@ -171,12 +168,12 @@ a.th-info-item:hover {
 }
 
 .th-nav-list a {
-  font-family: "Roboto Condensed", "Arial Narrow", sans-serif;
+  font-family: "Be Vietnam Pro", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-weight: 700;
-  font-size: 18.5px;
+  font-size: 15.5px;
   text-transform: uppercase;
   color: #fff;
-  letter-spacing: 0;
+  letter-spacing: 0.2px;
   display: block;
   line-height: 50px;
 }
@@ -430,7 +427,7 @@ const TiktokIcon = () => (
 const ZaloIcon = () => <span className="th-zalo-text">Zalo</span>;
 
 const Header = () => {
-    const [now, setNow] = useState<Date>(new Date());
+    const [now, setNow] = useState<Date>(() => new Date());
 
     useEffect(() => {
         const timer = window.setInterval(() => setNow(new Date()), 1000);
@@ -445,7 +442,7 @@ const Header = () => {
             <div className="th-top">
                 <div className="th-container th-top-inner">
                     <a href="/" className="th-logo" aria-label="Báo Tin Tức">
-                        <img src="/images/logo-tintuc.png" alt="Tin tức - Thông tấn xã Việt Nam" />
+                        <img src="/images/logo-tintuc.svg" alt="Tin tức - Thông tấn xã Việt Nam" />
                     </a>
 
                     <div className="th-top-right">
@@ -481,10 +478,10 @@ const Header = () => {
 
                         <div className="th-brands">
                             <a href="/tuan-tin-tuc">
-                                <img src="/images/logo-tuan-tin-tuc.png" alt="Tuần tin tức" />
+                                <img src="/images/logo-tuan-tin-tuc.svg" alt="Tuần tin tức" />
                             </a>
                             <a href="/dan-toc-va-mien-nui">
-                                <img src="/images/logo-dan-toc-mien-nui.png" alt="Dân tộc và Miền núi" />
+                                <img src="/images/logo-dan-toc-mien-nui.svg" alt="Dân tộc và Miền núi" />
                             </a>
                         </div>
                     </div>

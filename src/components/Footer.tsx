@@ -28,6 +28,8 @@ const FOOTER_CATEGORIES = [
     { name: 'Media', slug: 'media' },
 ];
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 export const Footer: React.FC = () => {
     const scrollToTop = () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -162,7 +164,7 @@ export const Footer: React.FC = () => {
             {/* 3. Dòng bản quyền dưới cùng */}
             <div className="bg-gray-200 py-3 px-4 text-center text-xs text-gray-600 border-t border-gray-300">
                 <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
-                    <p>© {new Date().getFullYear()} Bản quyền thuộc về Báo Tin Tức - Thông tấn xã Việt Nam (TTXVN).</p>
+                    <p>© {CURRENT_YEAR} Bản quyền thuộc về Báo Tin Tức - Thông tấn xã Việt Nam (TTXVN).</p>
                     <p className="text-gray-500">
                         Cấm sao chép dưới mọi hình thức nếu không có sự chấp thuận bằng văn bản.
                     </p>
