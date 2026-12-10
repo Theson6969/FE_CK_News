@@ -20,6 +20,22 @@ export const RSS_FEEDS = {
   khoaHocCongNghe: "https://baotintuc.vn/rss/khoa-hoc-cong-nghe-131.rss",
 } as const;
 
+export const CATEGORY_RSS_MAP: Record<string,keyof typeof RSS_FEEDS> = {
+  "/chinh-tri": "chinhTri",
+  "/the-gioi": "theGioi",
+  "/kinh-te": "kinhTe",
+  "/xa-hoi": "xaHoi",
+  "/van-hoa": "vanHoa",
+  "/the-thao": "theThao",
+  "/giao-duc": "giaoDuc",
+  "/y-te": "yTe",
+  "/phap-luat": "phapLuat",
+  "/dia-phuong": "diaPhuong",
+  "/du-lich": "duLich",
+  "/ho-so-quan-su": "hoSoQuanSu",
+  "/khoa-hoc-cong-nghe": "khoaHocCongNghe",
+};
+
 const CACHE_TTL_MS = 5 * 60 * 1000;
 const rssCache = new Map<string, { timestamp: number; items: Article[] }>();
 

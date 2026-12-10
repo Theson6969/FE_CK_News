@@ -441,6 +441,7 @@ interface EventItem {
     href: string;
 }
 
+
 const NAV_ITEMS: NavItem[] = [
     { label: "Chính trị", href: "/chinh-tri" },
     { label: "Thế giới", href: "/the-gioi" },
@@ -456,6 +457,14 @@ const NAV_ITEMS: NavItem[] = [
     { label: "Hồ sơ - Quân sự", href: "/ho-so-quan-su" },
     { label: "Khoa học công nghệ", href: "/khoa-hoc-cong-nghe" },
 ];
+
+import { Link } from "react-router-dom";
+
+{NAV_ITEMS.map((item) => (
+  <Link key={item.href} to={item.href}>
+    {item.label}
+  </Link>
+))}
 
 const EVENTS: EventItem[] = [
     { label: "Tháng Tám và Quốc khánh 2/9", href: "/su-kien/quoc-khanh-2-9" },
@@ -560,10 +569,9 @@ const Header = () => {
 
             <div className="th-top">
                 <div className="th-container th-top-inner">
-                    <a href="/" className="th-logo" aria-label="Báo Tin Tức">
-                        <img src="/images/logo-tintuc.png" alt="Tin tức - Thông tấn xã Việt Nam" />
-                    </a>
-
+            <Link to="/" className="th-logo" aria-label="Báo Tin Tức">
+                  <img src="/images/logo-tintuc.png" alt="Tin tức - Thông tấn xã Việt Nam" />
+              </Link>
                     <div className="th-top-right">
                         <div className="th-info">
                             <span className="th-info-item">{formatDateTime(now)}</span>   
@@ -574,16 +582,16 @@ const Header = () => {
 
             <nav className="th-nav">
                 <div className="th-container th-nav-inner">
-                    <a href="/" className="th-nav-home" aria-label="Trang chủ">
-                        <HomeIcon />
-                    </a>
-                    <ul className="th-nav-list">
-                        {NAV_ITEMS.map((item) => (
-                            <li key={item.href}>
-                                <a href={item.href}>{item.label}</a>
-                            </li>
-                        ))}
-                    </ul>
+                 <Link to="/" className="th-nav-home" aria-label="Trang chủ">
+                      <HomeIcon />
+                  </Link>
+                  <ul className="th-nav-list">
+                      {NAV_ITEMS.map((item) => (
+                          <li key={item.href}>
+                              <a href={item.href}>{item.label}</a>
+                          </li>
+                      ))}
+                  </ul>
                     <div className="th-nav-actions">
                         <button
                             type="button"
