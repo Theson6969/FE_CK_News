@@ -7,6 +7,8 @@ const STYLES = `
   --th-bg-events: #f3f3f3;
   font-family: "Be Vietnam Pro", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
   background: #fff;
 }
 
@@ -27,9 +29,9 @@ const STYLES = `
 
 .th-container {
   width: 100%;
-  max-width: 1750px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 0 53px;
+  padding: 0 16px;
 }
 
 .th-strip {
@@ -70,9 +72,9 @@ const STYLES = `
 .th-info {
   display: flex;
   align-items: center;
-  gap: 34px;
+  gap: 20px;
   color: var(--th-text);
-  font-size: 16px;
+  font-size: 14px;
 }
 
 .th-info-item {
@@ -156,24 +158,32 @@ a.th-info-item:hover {
   display: inline-flex;
   align-items: center;
   color: #ffd84d;
-  margin-right: 26px;
+  margin-right: 18px;
+  flex-shrink: 0;
 }
 
 .th-nav-list {
   display: flex;
   align-items: center;
   flex: 1;
-  gap: 24px;
+  min-width: 0;
+  gap: 16px;
   white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.th-nav-list::-webkit-scrollbar {
+  display: none;
 }
 
 .th-nav-list a {
   font-family: "Be Vietnam Pro", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-weight: 700;
-  font-size: 15.5px;
+  font-size: 13.5px;
   text-transform: uppercase;
   color: #fff;
-  letter-spacing: 0.2px;
+  letter-spacing: 0.1px;
   display: block;
   line-height: 50px;
 }
@@ -185,8 +195,9 @@ a.th-info-item:hover {
 .th-nav-actions {
   display: flex;
   align-items: center;
-  gap: 28px;
-  margin-left: 24px;
+  gap: 20px;
+  margin-left: 18px;
+  flex-shrink: 0;
 }
 
 .th-nav-actions button {
@@ -215,16 +226,18 @@ a.th-info-item:hover {
   align-items: center;
   gap: 8px;
   color: var(--th-red);
-  font-size: 18px;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 600;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .th-events-list {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   flex: 1;
+  min-width: 0;
   overflow: hidden;
   white-space: nowrap;
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 60px), transparent 100%);
@@ -239,8 +252,8 @@ a.th-info-item:hover {
   display: block;
   background: #fff;
   color: var(--th-text);
-  font-size: 17px;
-  padding: 7px 15px;
+  font-size: 14px;
+  padding: 6px 14px;
   border-radius: 20px;
 }
 
@@ -248,24 +261,22 @@ a.th-info-item:hover {
   color: var(--th-red);
 }
 
-@media (max-width: 1400px) {
+@media (max-width: 1280px) {
   .th-container {
-    padding: 0 24px;
+    padding: 0 16px;
   }
 
   .th-nav-list {
-    gap: 16px;
-    overflow-x: auto;
-    scrollbar-width: none;
+    gap: 14px;
   }
 
   .th-nav-list a {
-    font-size: 16px;
+    font-size: 13px;
   }
 
   .th-info {
-    gap: 18px;
-    font-size: 14px;
+    gap: 14px;
+    font-size: 13px;
   }
 }
 
@@ -313,38 +324,38 @@ a.th-info-item:hover {
 `;
 
 interface NavItem {
-    label: string;
-    href: string;
+  label: string;
+  href: string;
 }
 
 interface EventItem {
-    label: string;
-    href: string;
+  label: string;
+  href: string;
 }
 
 const NAV_ITEMS: NavItem[] = [
-    { label: "Chính trị", href: "/chinh-tri" },
-    { label: "Thế giới", href: "/the-gioi" },
-    { label: "Kinh tế", href: "/kinh-te" },
-    { label: "Xã hội", href: "/xa-hoi" },
-    { label: "Văn hoá", href: "/van-hoa" },
-    { label: "Thể thao", href: "/the-thao" },
-    { label: "Giáo dục", href: "/giao-duc" },
-    { label: "Y tế", href: "/y-te" },
-    { label: "Pháp luật", href: "/phap-luat" },
-    { label: "Địa phương", href: "/dia-phuong" },
-    { label: "Du lịch", href: "/du-lich" },
-    { label: "Hồ sơ - Quân sự", href: "/ho-so-quan-su" },
-    { label: "Khoa học công nghệ", href: "/khoa-hoc-cong-nghe" },
+  { label: "Chính trị", href: "/chinh-tri" },
+  { label: "Thế giới", href: "/the-gioi" },
+  { label: "Kinh tế", href: "/kinh-te" },
+  { label: "Xã hội", href: "/xa-hoi" },
+  { label: "Văn hoá", href: "/van-hoa" },
+  { label: "Thể thao", href: "/the-thao" },
+  { label: "Giáo dục", href: "/giao-duc" },
+  { label: "Y tế", href: "/y-te" },
+  { label: "Pháp luật", href: "/phap-luat" },
+  { label: "Địa phương", href: "/dia-phuong" },
+  { label: "Du lịch", href: "/du-lich" },
+  { label: "Hồ sơ - Quân sự", href: "/ho-so-quan-su" },
+  { label: "Khoa học công nghệ", href: "/khoa-hoc-cong-nghe" },
 ];
 
 const EVENTS: EventItem[] = [
-    { label: "Tháng Tám và Quốc khánh 2/9", href: "/su-kien/quoc-khanh-2-9" },
-    { label: "Chiến dịch 500 ngày đêm", href: "/su-kien/500-ngay-dem" },
-    { label: "Đại hội XIV Công đoàn Việt Nam", href: "/su-kien/dai-hoi-xiv-cong-doan" },
-    { label: "Đảm bảo an ninh năng lượng", href: "/su-kien/an-ninh-nang-luong" },
-    { label: "Thực hiện Nghị quyết 79", href: "/su-kien/nghi-quyet-79" },
-    { label: "Thực hiện Nghị quyết 80", href: "/su-kien/nghi-quyet-80" },
+  { label: "Tháng Tám và Quốc khánh 2/9", href: "/su-kien/quoc-khanh-2-9" },
+  { label: "Chiến dịch 500 ngày đêm", href: "/su-kien/500-ngay-dem" },
+  { label: "Đại hội XIV Công đoàn Việt Nam", href: "/su-kien/dai-hoi-xiv-cong-doan" },
+  { label: "Đảm bảo an ninh năng lượng", href: "/su-kien/an-ninh-nang-luong" },
+  { label: "Thực hiện Nghị quyết 79", href: "/su-kien/nghi-quyet-79" },
+  { label: "Thực hiện Nghị quyết 80", href: "/su-kien/nghi-quyet-80" },
 ];
 
 const WEEKDAYS = ["Chủ nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
@@ -352,182 +363,182 @@ const WEEKDAYS = ["Chủ nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ N
 const pad = (n: number): string => (n < 10 ? "0" + n : String(n));
 
 const formatDateTime = (d: Date): string =>
-    `${WEEKDAYS[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}, ${pad(
-        d.getHours()
-    )}:${pad(d.getMinutes())}:${pad(d.getSeconds())} GMT+7`;
+  `${WEEKDAYS[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}, ${pad(
+    d.getHours()
+  )}:${pad(d.getMinutes())}:${pad(d.getSeconds())} GMT+7`;
 
 const HomeIcon = () => (
-    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round">
-        <path d="M3.5 11.2 12 3.5l8.5 7.7" />
-        <path d="M5.5 10v9.5a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V10" />
-        <path d="M10 20.5v-5a2 2 0 0 1 4 0v5" />
-    </svg>
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round">
+    <path d="M3.5 11.2 12 3.5l8.5 7.7" />
+    <path d="M5.5 10v9.5a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V10" />
+    <path d="M10 20.5v-5a2 2 0 0 1 4 0v5" />
+  </svg>
 );
 
 const SearchIcon = () => (
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-        <circle cx="11" cy="11" r="8" />
-        <path d="m21 21-4.3-4.3" />
-    </svg>
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+    <circle cx="11" cy="11" r="8" />
+    <path d="m21 21-4.3-4.3" />
+  </svg>
 );
 
 const MenuIcon = () => (
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-        <path d="M3 6h18M3 12h18M3 18h18" />
-    </svg>
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+    <path d="M3 6h18M3 12h18M3 18h18" />
+  </svg>
 );
 
 const PhoneIcon = () => (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z" />
-        <path d="M14.5 2.5a7 7 0 0 1 7 7M14.5 6.5a3 3 0 0 1 3 3" />
-    </svg>
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z" />
+    <path d="M14.5 2.5a7 7 0 0 1 7 7M14.5 6.5a3 3 0 0 1 3 3" />
+  </svg>
 );
 
 const MailIcon = () => (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="2" y="4" width="20" height="16" rx="2" />
-        <path d="m2 7 10 6 10-6" />
-    </svg>
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="2" y="4" width="20" height="16" rx="2" />
+    <path d="m2 7 10 6 10-6" />
+  </svg>
 );
 
 const UserIcon = () => (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="12" r="10" />
-        <circle cx="12" cy="10" r="3.2" />
-        <path d="M5.8 18.6a7 7 0 0 1 12.4 0" />
-    </svg>
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="12" r="10" />
+    <circle cx="12" cy="10" r="3.2" />
+    <path d="M5.8 18.6a7 7 0 0 1 12.4 0" />
+  </svg>
 );
 
 const TrendIcon = () => (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="m22 7-8.5 8.5-5-5L2 17" />
-        <path d="M16 7h6v6" />
-    </svg>
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="m22 7-8.5 8.5-5-5L2 17" />
+    <path d="M16 7h6v6" />
+  </svg>
 );
 
 const FacebookIcon = () => (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff">
-        <path d="M14 8.5V7c0-.7.2-1.1 1.2-1.1H17V3h-2.6C11.6 3 10.5 4.7 10.5 6.9v1.6H8v3h2.5V21H14v-9.5h2.6l.4-3H14Z" />
-    </svg>
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff">
+    <path d="M14 8.5V7c0-.7.2-1.1 1.2-1.1H17V3h-2.6C11.6 3 10.5 4.7 10.5 6.9v1.6H8v3h2.5V21H14v-9.5h2.6l.4-3H14Z" />
+  </svg>
 );
 
 const YoutubeIcon = () => (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff">
-        <path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z" />
-    </svg>
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff">
+    <path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z" />
+  </svg>
 );
 
 const TiktokIcon = () => (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff">
-        <path d="M16.6 3c.3 2.3 1.6 3.7 3.9 3.9v3.1c-1.4.1-2.6-.3-3.9-1.1v5.6c0 7.1-7.7 9.3-10.8 4.2-2-3.4-.8-8.7 5.1-8.9v3.3c-.4.1-.9.2-1.3.4-1.3.4-2 1.2-1.8 2.6.4 2.7 5.3 3.5 4.9-1.8V3h3.9Z" />
-    </svg>
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff">
+    <path d="M16.6 3c.3 2.3 1.6 3.7 3.9 3.9v3.1c-1.4.1-2.6-.3-3.9-1.1v5.6c0 7.1-7.7 9.3-10.8 4.2-2-3.4-.8-8.7 5.1-8.9v3.3c-.4.1-.9.2-1.3.4-1.3.4-2 1.2-1.8 2.6.4 2.7 5.3 3.5 4.9-1.8V3h3.9Z" />
+  </svg>
 );
 
 const ZaloIcon = () => <span className="th-zalo-text">Zalo</span>;
 
 const Header = () => {
-    const [now, setNow] = useState<Date>(() => new Date());
+  const [now, setNow] = useState<Date>(() => new Date());
 
-    useEffect(() => {
-        const timer = window.setInterval(() => setNow(new Date()), 1000);
-        return () => window.clearInterval(timer);
-    }, []);
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(new Date()), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
 
-    return (
-        <header className="th">
-            <style>{STYLES}</style>
-            <div className="th-strip" />
+  return (
+    <header className="th">
+      <style>{STYLES}</style>
+      <div className="th-strip" />
 
-            <div className="th-top">
-                <div className="th-container th-top-inner">
-                    <a href="/" className="th-logo" aria-label="Báo Tin Tức">
-                        <img src="/images/logo-tintuc.svg" alt="Tin tức - Thông tấn xã Việt Nam" />
-                    </a>
+      <div className="th-top">
+        <div className="th-container th-top-inner">
+          <a href="/" className="th-logo" aria-label="Báo Tin Tức">
+            <img src="/images/logo-tintuc.svg" alt="Tin tức - Thông tấn xã Việt Nam" />
+          </a>
 
-                    <div className="th-top-right">
-                        <div className="th-info">
-                            <span className="th-info-item">{formatDateTime(now)}</span>
-                            <a href="tel:0914914999" className="th-info-item">
-                                <PhoneIcon />
-                                0914.914.999
-                            </a>
-                            <a href="mailto:thuky@baotintuc.vn" className="th-info-item">
-                                <MailIcon />
-                                thuky@baotintuc.vn
-                            </a>
-                            <a href="/dang-nhap" className="th-info-item">
-                                <UserIcon />
-                                Đăng nhập
-                            </a>
-                            <div className="th-social">
-                                <a href="https://facebook.com" className="th-social-btn th-fb" aria-label="Facebook">
-                                    <FacebookIcon />
-                                </a>
-                                <a href="https://youtube.com" className="th-social-btn th-yt" aria-label="Youtube">
-                                    <YoutubeIcon />
-                                </a>
-                                <a href="https://tiktok.com" className="th-social-btn th-tt" aria-label="Tiktok">
-                                    <TiktokIcon />
-                                </a>
-                                <a href="https://zalo.me" className="th-social-btn th-zl" aria-label="Zalo">
-                                    <ZaloIcon />
-                                </a>
-                            </div>
-                        </div>
-
-                        <div className="th-brands">
-                            <a href="/tuan-tin-tuc">
-                                <img src="/images/logo-tuan-tin-tuc.svg" alt="Tuần tin tức" />
-                            </a>
-                            <a href="/dan-toc-va-mien-nui">
-                                <img src="/images/logo-dan-toc-mien-nui.svg" alt="Dân tộc và Miền núi" />
-                            </a>
-                        </div>
-                    </div>
-                </div>
+          <div className="th-top-right">
+            <div className="th-info">
+              <span className="th-info-item">{formatDateTime(now)}</span>
+              <a href="tel:0914914999" className="th-info-item">
+                <PhoneIcon />
+                0914.914.999
+              </a>
+              <a href="mailto:thuky@baotintuc.vn" className="th-info-item">
+                <MailIcon />
+                thuky@baotintuc.vn
+              </a>
+              <a href="/dang-nhap" className="th-info-item">
+                <UserIcon />
+                Đăng nhập
+              </a>
+              <div className="th-social">
+                <a href="https://facebook.com" className="th-social-btn th-fb" aria-label="Facebook">
+                  <FacebookIcon />
+                </a>
+                <a href="https://youtube.com" className="th-social-btn th-yt" aria-label="Youtube">
+                  <YoutubeIcon />
+                </a>
+                <a href="https://tiktok.com" className="th-social-btn th-tt" aria-label="Tiktok">
+                  <TiktokIcon />
+                </a>
+                <a href="https://zalo.me" className="th-social-btn th-zl" aria-label="Zalo">
+                  <ZaloIcon />
+                </a>
+              </div>
             </div>
 
-            <nav className="th-nav">
-                <div className="th-container th-nav-inner">
-                    <a href="/" className="th-nav-home" aria-label="Trang chủ">
-                        <HomeIcon />
-                    </a>
-                    <ul className="th-nav-list">
-                        {NAV_ITEMS.map((item) => (
-                            <li key={item.href}>
-                                <a href={item.href}>{item.label}</a>
-                            </li>
-                        ))}
-                    </ul>
-                    <div className="th-nav-actions">
-                        <button type="button" aria-label="Tìm kiếm">
-                            <SearchIcon />
-                        </button>
-                        <button type="button" aria-label="Menu">
-                            <MenuIcon />
-                        </button>
-                    </div>
-                </div>
-            </nav>
+            <div className="th-brands">
+              <a href="/tuan-tin-tuc">
+                <img src="/images/logo-tuan-tin-tuc.svg" alt="Tuần tin tức" />
+              </a>
+              <a href="/dan-toc-va-mien-nui">
+                <img src="/images/logo-dan-toc-mien-nui.svg" alt="Dân tộc và Miền núi" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
 
-            <div className="th-events">
-                <div className="th-container th-events-inner">
+      <nav className="th-nav">
+        <div className="th-container th-nav-inner">
+          <a href="/" className="th-nav-home" aria-label="Trang chủ">
+            <HomeIcon />
+          </a>
+          <ul className="th-nav-list">
+            {NAV_ITEMS.map((item) => (
+              <li key={item.href}>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))}
+          </ul>
+          <div className="th-nav-actions">
+            <button type="button" aria-label="Tìm kiếm">
+              <SearchIcon />
+            </button>
+            <button type="button" aria-label="Menu">
+              <MenuIcon />
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <div className="th-events">
+        <div className="th-container th-events-inner">
           <span className="th-events-title">
             <TrendIcon />
             DÒNG SỰ KIỆN:
           </span>
-                    <ul className="th-events-list">
-                        {EVENTS.map((e) => (
-                            <li key={e.href}>
-                                <a href={e.href}>{e.label}</a>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-            </div>
-        </header>
-    );
+          <ul className="th-events-list">
+            {EVENTS.map((e) => (
+              <li key={e.href}>
+                <a href={e.href}>{e.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </header>
+  );
 };
 
 export default Header;
