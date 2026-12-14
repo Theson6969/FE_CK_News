@@ -346,7 +346,7 @@ export function formatArticleDate(isoDate: string): string {
   )}:${pad(d.getMinutes())}`;
 }
 
-// Trả về đường dẫn bài viết (ưu tiên link gốc RSS nếu có)
+// Trả về đường dẫn bài viết nội bộ tới trang đọc bài
 export function getArticleHref(article: Article): string {
-  return article.link || `/bai-viet/${article.slug}`;
+  return `/read/${encodeURIComponent(article.slug || article.id)}`;
 }
