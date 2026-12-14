@@ -5,10 +5,10 @@ export const Footer = () => {
     return (
         <footer className="bg-[#f5f5f5] text-[#333] border-t-3 border-[#d9232d] mt-10 text-sm">
                         <div className="bg-white border-b border-gray-200 py-3">
-                <div className="container mx-auto flex flex-wrap gap-x-5 gap-y-2 font-bold text-[#222]">
+                <div className="container mx-auto px-4 flex flex-wrap gap-x-5 gap-y-2 font-bold text-[#222]">
                     <Link to="/" className="hover:text-[#d9232d]">TRANG CHỦ</Link>
                     {menuData.map((item) => (
-                        <Link key={item.slug} to={`/category/${item.slug}`} className="hover:text-[#d9232d]">
+                        <Link key={item.slug} to={`/${item.slug}`} className="hover:text-[#d9232d]">
                             {item.title}
                         </Link>
                     ))}
@@ -16,7 +16,7 @@ export const Footer = () => {
             </div>
 
             {/* Nội dung 3 cột */}
-            <div className="container mx-auto py-7 grid grid-cols-1 md:grid-cols-[25%_42%_33%] gap-6 items-start">
+            <div className="container mx-auto px-4 py-7 grid grid-cols-1 md:grid-cols-[25%_42%_33%] gap-6 items-start">
                 <div className="flex flex-col items-center text-center">
                     <Link to="/">
                         <img src="/images/logo-tintuc.png" alt="Báo Tin Tức" className="h-16 mb-2" />

@@ -1,0 +1,152 @@
+.read-card {
+  --rc-red: #d9232d;
+  --rc-text: #1f2937;
+  --rc-title: #1a1a1a;
+  --rc-muted: #6b7280;
+  --rc-divider: #e5e7eb;
+  font-family: "Be Vietnam Pro", "Roboto", "Segoe UI", Arial, sans-serif;
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+  color: var(--rc-text);
+  background-color: #ffffff;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.read-card *,
+.read-card *::before,
+.read-card *::after {
+  box-sizing: border-box;
+}
+
+/* 1. Category & Related Links */
+.read-card-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-bottom: 16px;
+}
+
+.read-card-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #111827;
+  text-decoration: none;
+  letter-spacing: 0.3px;
+  flex-shrink: 0;
+}
+
+.read-card-category::before {
+  content: "";
+  display: inline-block;
+  width: 3px;
+  height: 15px;
+  background-color: var(--rc-red);
+}
+
+.read-card-category:hover {
+  color: var(--rc-red);
+}
+
+.read-card-related {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 6px 0;
+}
+
+.read-card-related-item {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  color: var(--rc-muted);
+}
+
+.read-card-related-item + .read-card-related-item::before {
+  content: "";
+  display: inline-block;
+  width: 1px;
+  height: 12px;
+  background-color: var(--rc-divider);
+  margin: 0 12px;
+}
+
+.read-card-related-link {
+  color: var(--rc-muted);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.read-card-related-link:hover {
+  color: var(--rc-red);
+}
+
+/* 2. Article Title */
+.read-card-title {
+  font-family: "Noto Serif", "Times New Roman", serif;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--rc-title);
+  margin: 0 0 14px;
+  letter-spacing: -0.2px;
+}
+
+/* 3. Upload Date-Time */
+.read-card-meta {
+  display: flex;
+  align-items: center;
+  font-size: 13.5px;
+  color: var(--rc-muted);
+  margin-bottom: 20px;
+}
+
+/* 4. Actual News Content */
+.read-card-summary {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: #111827;
+  margin: 0 0 22px;
+}
+
+.read-card-body {
+  max-width: 680px;
+  margin: 0 auto;
+  font-size: 16px;
+  line-height: 1.72;
+  color: #222222;
+}
+
+.read-card-body p {
+  margin: 0 0 16px;
+}
+
+.read-card-body p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  .read-card {
+    padding: 16px 14px 28px;
+  }
+
+  .read-card-title {
+    font-size: 26px;
+  }
+
+  .read-card-summary,
+  .read-card-body {
+    font-size: 15px;
+  }
+}

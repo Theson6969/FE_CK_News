@@ -202,3 +202,44 @@ export async function fetchSearchPoolArticles(): Promise<Article[]> {
   const combined = deduplicateArticles(successfulLists);
   return combined.length > 0 ? combined : ARTICLES;
 }
+
+const articleContentCache = new Map<string, string[]>();
+
+// Tải nội dung chi tiết của một bài báo từ baotintuc.vn qua PROXY_URL
+export async function fetchArticleContent(articleUrl: string): Promise<string[]> {
+  const cached = articleContentCache.get(articleUrl);
+  if (cached) return cached;
+
+  const response = await fetch(`${PROXY_URL}${articleUrl}`);
+  if (!response.ok) {
+    throw new Error(`Lỗi tải bài viết (${response.status}): ${articleUrl}`);
+  }
+
+  const html = await response.text();
+  const doc = new DOMParser().parseFromString(html, "text/html");
+
+  const selectors = [
+    ".detail-content p",
+    ".contents p",
+    "#divNewsContent p",
+    ".news-content p",
+    "article p",
+  ];
+
+  let paragraphs: string[] = [];
+  for (const selector of selectors) {
+    const nodes = Array.from(doc.querySelectorAll(selector));
+    const texts = nodes
+      .map((el) => el.textContent?.replace(/\s+/g, " ").trim() ?? "")
+      .filter((t) => t.length > 0);
+    if (texts.length > 0) {
+      paragraphs = texts;
+      break;
+    }
+  }
+
+  if (paragraphs.length > 0) {
+    articleContentCache.set(articleUrl, paragraphs);
+  }
+  return paragraphs;
+}
