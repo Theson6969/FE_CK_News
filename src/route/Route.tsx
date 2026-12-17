@@ -6,6 +6,7 @@ import NotFound from "../pages/notFound";
 import Read from "../pages/read";
 import CategoryPage from "../pages/CategoryPage";
 
+
 export const AppRoutes: React.FC = () => (
   <BrowserRouter>
     <Routes>
