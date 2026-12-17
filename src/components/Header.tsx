@@ -1,6 +1,16 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-import { FaFacebookF, FaYoutube, FaTiktok, FaPhoneAlt, FaChartLine } from "react-icons/fa";
+import { Link, useNavigate } from "react-router-dom";
+import {
+    FaFacebookF,
+    FaYoutube,
+    FaTiktok,
+    FaPhoneAlt,
+    FaChartLine,
+    FaUser,
+    FaSignOutAlt,
+    FaMoon,
+    FaSun,
+} from "react-icons/fa";
 import Menu from "./Menu";
 
 const EVENTS = [
@@ -20,11 +30,33 @@ function formatDateTime(d: Date) {
 
 export default function Header() {
     const [now, setNow] = useState(new Date());
+    const [isDark, setIsDark] = useState(() => localStorage.getItem("theme") === "dark");
+    const [user, setUser] = useState<{ name: string; email: string } | null>(() => {
+        const raw = localStorage.getItem("currentUser");
+        return raw ? JSON.parse(raw) : null;
+    });
+    const navigate = useNavigate();
 
     useEffect(() => {
         const timer = setInterval(() => setNow(new Date()), 1000);
         return () => clearInterval(timer);
     }, []);
+
+    useEffect(() => {
+        if (isDark) {
+            document.documentElement.classList.add("dark");
+            localStorage.setItem("theme", "dark");
+        } else {
+            document.documentElement.classList.remove("dark");
+            localStorage.setItem("theme", "light");
+        }
+    }, [isDark]);
+
+    const handleLogout = () => {
+        localStorage.removeItem("currentUser");
+        setUser(null);
+        navigate("/");
+    };
 
     return (
         <header className="w-full bg-white">
@@ -32,11 +64,49 @@ export default function Header() {
                 <div className="max-w-[1240px] mx-auto px-4 h-8 flex items-center justify-between">
                     <span>{formatDateTime(now)}</span>
 
-                    <div className="hidden md:flex items-center gap-4">
-                        <a href="https://vnanet.vn" target="_blank" rel="noreferrer" className="hover:text-[#d9232d]">TTXVN</a>
-                        <a href="https://www.vietnamplus.vn" target="_blank" rel="noreferrer" className="hover:text-[#d9232d]">VietnamPlus</a>
-                        <a href="https://thethaovanhoa.vn" target="_blank" rel="noreferrer" className="hover:text-[#d9232d]">Thể thao & Văn hóa</a>
-                        <a href="https://vietnam.vnanet.vn" target="_blank" rel="noreferrer" className="hover:text-[#d9232d]">Báo Ảnh Việt Nam</a>
+                    <div className="flex items-center gap-4">
+                        <div className="hidden md:flex items-center gap-4">
+                            <a href="https://vnanet.vn" target="_blank" rel="noreferrer" className="hover:text-[#d9232d]">TTXVN</a>
+                            <a href="https://www.vietnamplus.vn" target="_blank" rel="noreferrer" className="hover:text-[#d9232d]">VietnamPlus</a>
+                            <a href="https://thethaovanhoa.vn" target="_blank" rel="noreferrer" className="hover:text-[#d9232d]">Thể thao & Văn hóa</a>
+                            <a href="https://vietnam.vnanet.vn" target="_blank" rel="noreferrer" className="hover:text-[#d9232d]">Báo Ảnh Việt Nam</a>
+                        </div>
+
+                        <div className="h-3.5 w-px bg-gray-300 hidden md:block" />
+
+                        <button
+                            type="button"
+                            onClick={() => setIsDark(!isDark)}
+                            className="flex items-center gap-1 hover:text-[#d9232d] cursor-pointer"
+                            title="Đổi giao diện Sáng / Tối"
+                        >
+                            {isDark ? <FaSun className="text-[#ffd84d]" size={13} /> : <FaMoon size={12} />}
+                            <span>{isDark ? "Sáng" : "Tối"}</span>
+                        </button>
+
+                        <div className="h-3.5 w-px bg-gray-300" />
+
+                        {user ? (
+                            <div className="flex items-center gap-3">
+                <span className="flex items-center gap-1 font-medium text-[#222]">
+                  <FaUser size={11} className="text-[#d9232d]" />
+                    {user.name}
+                </span>
+                                <button
+                                    type="button"
+                                    onClick={handleLogout}
+                                    className="flex items-center gap-1 text-[#d9232d] hover:underline cursor-pointer"
+                                >
+                                    <FaSignOutAlt size={12} />
+                                    Đăng xuất
+                                </button>
+                            </div>
+                        ) : (
+                            <Link to="/login" className="flex items-center gap-1 font-medium text-[#d9232d] hover:underline">
+                                <FaUser size={11} />
+                                Đăng nhập
+                            </Link>
+                        )}
                     </div>
                 </div>
             </div>

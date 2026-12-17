@@ -22,3 +22,79 @@ body {
   display: flex;
   flex-direction: column;
 }
+html.dark,
+html.dark body,
+html.dark .bg-white {
+    background-color: #18191a !important;
+    color: #e4e6eb !important;
+}
+
+html.dark .bg-\[\#f5f5f5\],
+html.dark .bg-\[\#f3f3f3\],
+html.dark .bg-\[\#f8f8f8\],
+html.dark .bg-\[\#fafafa\],
+html.dark .bg-gray-100 {
+    background-color: #242526 !important;
+    color: #e4e6eb !important;
+}
+
+html.dark .text-\[\#111\],
+html.dark .text-\[\#222\],
+html.dark .text-\[\#333\],
+html.dark .text-gray-800,
+html.dark .text-gray-700,
+html.dark .text-gray-600 {
+    color: #d1d5db !important;
+}
+
+html.dark .border-gray-200,
+html.dark .border-gray-300,
+html.dark .divide-gray-200 > :not(:first-child) {
+    border-color: #3a3b3c !important;
+}
+
+html.dark input,
+html.dark select {
+    background-color: #242526 !important;
+    color: #e4e6eb !important;
+    border-color: #3a3b3c !important;
+}
+html.dark .category-layout,
+html.dark .search-layout,
+html.dark .search-page,
+html.dark .home-layout,
+html.dark .home-main,
+html.dark .notfound-container {
+    background-color: #18191a !important;
+    color: #e4e6eb !important;
+}
+
+html.dark .category-container h1,
+html.dark .article-item h3,
+html.dark .search-article-title,
+html.dark .search-most-read-link,
+html.dark .notfound-title {
+    color: #e4e6eb !important;
+}
+
+html.dark .article-item p,
+html.dark .category-container > p,
+html.dark .search-article-summary,
+html.dark .search-article-meta,
+html.dark .notfound-desc {
+    color: #b0b3b8 !important;
+}
+
+html.dark .article-item,
+html.dark .search-article-item,
+html.dark .search-most-read-item {
+    border-color: #3a3b3c !important;
+}
+
+html.dark .search-box,
+html.dark .search-bar-form,
+html.dark .search-bar-select-wrap,
+html.dark .search-filter-select-wrap {
+    background-color: #242526 !important;
+    border-color: #3a3b3c !important;
+}
